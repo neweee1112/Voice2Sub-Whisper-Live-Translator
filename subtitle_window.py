@@ -24,11 +24,35 @@ class SubtitleWindow(QWidget):
         self.label_zh.setAlignment(Qt.AlignCenter)
         self.label_zh.setStyleSheet(f"color: #80ff80; font-size: {FONT_SIZE - 2}pt; background-color: black; padding: 6px;")
 
+        # 📝 幻灯片原文与翻译
+        self.label_slide_header = QLabel("📑 PPT - 第 0 页")
+        self.label_slide_header.setAlignment(Qt.AlignCenter)
+        self.label_slide_header.setStyleSheet(
+            f"color: #ffd166; font-size: {FONT_SIZE - 4}pt; background-color: black; padding: 4px;"
+        )
+
+        self.label_slide_source = QLabel("...")
+        self.label_slide_source.setAlignment(Qt.AlignCenter)
+        self.label_slide_source.setWordWrap(True)
+        self.label_slide_source.setStyleSheet(
+            f"color: #f8f9fa; font-size: {FONT_SIZE - 4}pt; background-color: rgba(0, 0, 0, 0.65); padding: 6px;"
+        )
+
+        self.label_slide_translated = QLabel("...")
+        self.label_slide_translated.setAlignment(Qt.AlignCenter)
+        self.label_slide_translated.setWordWrap(True)
+        self.label_slide_translated.setStyleSheet(
+            f"color: #80ff80; font-size: {FONT_SIZE - 6}pt; background-color: rgba(0, 0, 0, 0.65); padding: 6px;"
+        )
+
         layout.addWidget(self.label_en)
         layout.addWidget(self.label_zh)
+        layout.addWidget(self.label_slide_header)
+        layout.addWidget(self.label_slide_source)
+        layout.addWidget(self.label_slide_translated)
         self.setLayout(layout)
 
-        self.resize(700, 120)
+        self.resize(780, 240)
         self.move(100, 100)
 
         logger.info("🪟 SubtitleWindow 双语模式初始化完成 ✅")
@@ -37,3 +61,11 @@ class SubtitleWindow(QWidget):
         logger.debug(f"[Subtitle] 英文: {text_en} ｜ 中文: {text_zh}")
         self.label_en.setText(text_en)
         self.label_zh.setText(text_zh)
+
+    def set_ppt_text(self, slide_index: int, source: str, translated: str):
+        logger.debug(
+            f"[PPT] 第 {slide_index} 页 ｜ 原文: {source!r} ｜ 翻译: {translated!r}"
+        )
+        self.label_slide_header.setText(f"📑 PPT - 第 {slide_index} 页")
+        self.label_slide_source.setText(source or "(该页无文字内容)")
+        self.label_slide_translated.setText(translated or "(未提供翻译)")

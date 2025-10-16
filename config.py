@@ -20,3 +20,10 @@ LOG_PATH: Path = Path("output/log.txt")  # 自动创建路径
 # ───── 字幕窗口设置 ─────
 FONT_SIZE: int = 20              # 字体大小（pt）
 WINDOW_OPACITY: float = 0.85     # 窗口透明度：0=全透明，1=不透明
+
+# ───── PPT 翻译设置 ─────
+ENABLE_PPT_TRANSLATION: bool = True
+PPT_FILE: Path = Path("slides/example.pptx")
+PPT_TARGET_LANG: str = TARGET_LANG
+PPT_POLL_INTERVAL: float = 1.0   # 轮询幻灯片切换的间隔（秒）
+
