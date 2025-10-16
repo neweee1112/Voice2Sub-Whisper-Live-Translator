@@ -20,3 +20,7 @@ class LogWriter:
         entry = f"[{timestamp}]\n原文: {source}\n翻译: {translated}\n\n"
         self.log_file.write(entry)
         self.log_file.flush()
+
+    def close(self):
+        if not self.log_file.closed:
+            self.log_file.close()
